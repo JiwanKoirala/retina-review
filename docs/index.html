@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore how a review threshold changes what a small CNN labels automatically on OCTMNIST.">
+  <title>Retina Review</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="assets/results.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="index.html">Retina Review</a>
+      <nav aria-label="Page sections"><a href="#threshold">Threshold</a><a href="#examples">Test images</a><a href="#classes">Class coverage</a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="title">
+      <h1 id="title">When should a model<br class="desktop"> ask for review?</h1>
+      <p>Let a small CNN label OCTMNIST images automatically above a score threshold. See how many images it keeps and how often those labels are right.</p>
+    </section>
+    <p id="missing" hidden>Results are missing. Run the training script to generate the demo assets.</p>
+    <div id="demo" hidden>
+      <section id="threshold" class="panel" aria-labelledby="threshold-title">
+        <div class="section-heading">
+          <div><h2 id="threshold-title">Explore the threshold</h2><p id="reference"></p></div>
+          <button type="button" id="reset">Reset to validation threshold</button>
+        </div>
+        <label class="slider-label" for="slider">Exploratory score threshold <output id="score" for="slider"></output></label>
+        <div class="slider-track">
+          <input id="slider" type="range" min="0" value="0" aria-describedby="reference">
+          <span id="marker" class="marker" aria-hidden="true"></span>
+        </div>
+        <div class="endpoints"><span>Predict all</span><span>Defer all</span></div>
+        <dl class="metrics" aria-live="polite">
+          <div><dt>Coverage</dt><dd id="coverage"></dd><dd id="accepted" class="detail"></dd></div>
+          <div><dt>Accuracy on accepted images</dt><dd id="accuracy"></dd><dd id="baseline" class="detail"></dd></div>
+          <div><dt>Deferred for review</dt><dd id="deferred"></dd><dd id="deferred-detail" class="detail"></dd></div>
+        </dl>
+      </section>
+      <section id="examples" aria-labelledby="examples-title">
+        <h2 id="examples-title">Test images</h2>
+        <p>Browse the three outcomes at the current threshold. Images are 28 × 28 pixels.</p>
+        <p id="image-error" hidden>Image previews are unavailable. The test scores are still loaded.</p>
+        <div id="cards" class="cards"></div>
+      </section>
+      <section id="classes" class="panel" aria-labelledby="classes-title">
+        <h2 id="classes-title">Coverage by dataset label</h2>
+        <p>Share of each class automatically labeled at the current threshold.</p>
+        <table>
+          <thead><tr><th scope="col">Dataset label</th><th scope="col">Accepted</th><th scope="col">Coverage</th></tr></thead>
+          <tbody id="class-rows"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+  <footer class="wrap">
+    <p>Educational benchmark. Model scores are softmax outputs and have not been calibrated.</p>
+    <p>Images from Yang et al.’s <a href="https://doi.org/10.5281/zenodo.10519652">OCTMNIST</a>, derived from <a href="https://doi.org/10.17632/rscbjbr9sj.3">Kermany et al.</a> Bundled as a PNG atlas and enlarged in previews. <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
+  </footer>
+  <template id="case-template">
+    <article class="case">
+      <div class="case-head"><h3></h3><span class="case-count" aria-live="polite"></span></div>
+      <div class="preview"><canvas width="28" height="28" role="img"></canvas><p class="empty" hidden>No images in this group.</p></div>
+      <dl class="case-data">
+        <div><dt>Dataset label</dt><dd class="truth"></dd></div>
+        <div><dt>Model’s top label</dt><dd class="prediction"></dd></div>
+        <div><dt>Top model score</dt><dd class="confidence"></dd></div>
+      </dl>
+      <div class="case-nav"><span class="image-id"></span><button type="button" class="previous">←</button><button type="button" class="next">→</button></div>
+    </article>
+  </template>
+</body>
+</html>
