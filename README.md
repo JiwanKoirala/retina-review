@@ -1,5 +1,7 @@
 # Retina Review
 
+[Open the live Retina Review demo](https://jiwankoirala.github.io/retina-review/)
+
 Can a small CNN make fewer mistakes on the images it labels automatically by sending low-score images for review? On the official OCTMNIST test set, the answer was yes for this model. Accuracy rose from **71.90% across all images to 77.57% on accepted images**, while **153 of 1,000 images** were deferred.
 
 ![Retina Review showing the validation threshold, test metrics, and three labeled OCTMNIST examples](docs/showcase.png)
@@ -52,7 +54,7 @@ Verification checks the OCTMNIST archive checksum, reruns inference with `retina
 
 Run `python train.py` to train from scratch and regenerate the weights and browser data. The bundled run used CPU PyTorch 2.15.0 on Apple silicon. Floating-point scores can vary slightly by version and platform, especially near the cutoff.
 
-For a future GitHub Pages deployment, use **Settings → Pages → Deploy from a branch** and choose your default branch and **/docs**. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+To deploy a fork on GitHub Pages, use **Settings → Pages → Deploy from a branch** and choose your default branch and **/docs**. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Limits and data credits
 
